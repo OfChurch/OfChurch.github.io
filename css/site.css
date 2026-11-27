@@ -275,6 +275,58 @@ ul {
   margin-top: 8px;
 }
 
+/* leave a lane at the bottom of every screen for the fixed "next" button */
+.has-next .screen {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.next-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(244, 243, 240, 0.94);
+  color: var(--on-ink);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.next-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.next-btn.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+}
+
+.next-btn:active {
+  transform: translate(-50%, 1px);
+}
+
+@media (hover: hover) {
+  .next-btn:hover {
+    background: #fff;
+  }
+}
+
+.next-btn:focus-visible {
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
 /* Shared type ------------------------------------------------------------------ */
 
 .bracket {
@@ -345,6 +397,11 @@ ul {
 .display-line {
   display: block;
   white-space: nowrap;
+}
+
+.display-small {
+  font-size: 0.68em;
+  margin-bottom: 0.08em;
 }
 
 .hang {
@@ -573,9 +630,8 @@ ul {
 
 /* About ------------------------------------------------------------------------ */
 
-.about-end {
-  display: grid;
-  gap: 36px;
+.about-statement {
+  max-width: 25em;
 }
 
 .leader-name {
@@ -927,6 +983,10 @@ ul {
   transform: translate(-50%, 0);
 }
 
+.has-next .toast {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+
 /* Grain stays near one device pixel, like the Instagram images: the 128px
    tile is drawn at 64 CSS px (1:1 on 2x screens) and smaller on 3x phones. */
 @media (min-resolution: 3dppx) {
@@ -1054,12 +1114,6 @@ ul {
     grid-row: 1 / -1;
     align-self: start;
     margin-top: 0;
-  }
-
-  .about-end {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-    column-gap: 56px;
   }
 
   .leader-cv {

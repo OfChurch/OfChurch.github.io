@@ -120,4 +120,48 @@
       head.classList.add("show-brand");
     }
   }
+
+  // "Next" button: each press moves to the next section, which stops on the
+  // header line (scroll-padding-top). Hidden once the page bottom is reached.
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  if (sections.length > 1) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "next-btn";
+    next.setAttribute("aria-label", "다음 화면으로");
+    // Icon: Lucide "chevron-down" (ISC License)
+    next.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+    document.body.appendChild(next);
+    document.body.classList.add("has-next");
+
+    var atBottom = function () {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    };
+    var syncNext = function () {
+      next.classList.toggle("is-hidden", atBottom());
+    };
+
+    next.addEventListener("click", function () {
+      var line = (head ? head.getBoundingClientRect().bottom : 0) + 8;
+      var target = null;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top > line) {
+          target = sections[i];
+          break;
+        }
+      }
+      var behavior = reduceMotion ? "auto" : "smooth";
+      if (target) {
+        target.scrollIntoView({ behavior: behavior, block: "start" });
+      } else {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: behavior });
+      }
+    });
+
+    syncNext();
+    window.addEventListener("scroll", syncNext, { passive: true });
+    window.addEventListener("resize", syncNext);
+  }
 })();
