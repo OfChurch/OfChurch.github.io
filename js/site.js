@@ -78,32 +78,6 @@
     });
   });
 
-  // 유의 사항 2: show the date two months from today (clamped to the month's last day).
-  function addMonths(date, months) {
-    var y = date.getFullYear();
-    var m = date.getMonth() + months;
-    var lastDay = new Date(y, m + 1, 0).getDate();
-    return new Date(y, m, Math.min(date.getDate(), lastDay));
-  }
-  window.ofchAddMonths = addMonths; // kept for testing in the console
-
-  var hint = document.querySelector("[data-two-months]");
-  if (hint) {
-    var target = hint.querySelector("[data-date]");
-    try {
-      // Built by hand: some engines print "27일 수" without brackets, which reads as "수입니다".
-      var d = addMonths(new Date(), 2);
-      var weekday = new Intl.DateTimeFormat("ko-KR", { weekday: "short" }).format(d);
-      var text = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + weekday + ")";
-      if (target) {
-        target.textContent = text;
-        hint.hidden = false;
-      }
-    } catch (e) {
-      /* leave the line hidden */
-    }
-  }
-
   // In-app browsers often cannot save downloaded files.
   var ua = navigator.userAgent || "";
   var inApp =

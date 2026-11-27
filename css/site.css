@@ -270,6 +270,11 @@ ul {
   margin-top: auto;
 }
 
+/* lists that are read in order start right under their label */
+.screen-start {
+  margin-top: 8px;
+}
+
 /* Shared type ------------------------------------------------------------------ */
 
 .bracket {
@@ -665,19 +670,6 @@ ul {
   top: 0;
 }
 
-.date-hint {
-  margin-top: 10px;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.date-hint strong {
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .steps {
   display: grid;
   counter-reset: step;
@@ -1054,6 +1046,13 @@ ul {
     grid-column: 2;
     grid-row: 2;
     align-self: end;
+    margin-top: 0;
+  }
+
+  .screen-split > .screen-start {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
     margin-top: 0;
   }
 
