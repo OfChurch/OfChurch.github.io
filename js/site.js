@@ -124,7 +124,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy-link]"), function (button) {
     button.addEventListener("click", function () {
-      copyLink("링크를 복사했어요. PC에서 열어 신청서를 받아 주세요");
+      copyLink("링크를 복사했어요. PC에서 열어 파일을 받아 주세요");
     });
   });
   // Sticky header: hairline once the page scrolls; on the home page the small
