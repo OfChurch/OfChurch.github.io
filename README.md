@@ -1,2 +1,43 @@
 # OfChurch.github.io
-오브처치 사이트 제작
+
+오브처치(_of Church) 웹사이트: https://ofchurch.github.io/
+
+빌드 과정 없는 정적 사이트예요. `main` 브랜치에 push하면 GitHub Pages가 1–2분 안에 반영합니다.
+
+## 페이지
+
+| 주소 | 파일 | 내용 |
+|---|---|---|
+| `/` | `index.html` | 홈. 사역 신청, 소개, 팀원 지원서, 유튜브, 인스타그램, 문의 |
+| `/about/` | `about/index.html` | 소개. 대표, 팀원 지원 |
+| `/apply/` | `apply/index.html` | 찬양 사역 신청 안내. 유의 사항, 신청 방법 |
+| (없는 주소) | `404.html` | 안내 페이지. 경로는 모두 `/`로 시작하는 절대경로여야 해요 |
+
+공통 스타일은 `css/site.css`, 복사·공유·날짜 안내·인앱 브라우저 안내는 `js/site.js`에 있어요.
+CSS나 JS를 고치면 각 HTML의 `?v=20261127b` 값을 바꿔 주세요. 그래야 방문자 브라우저 캐시가 갱신돼요.
+
+## 자주 바꾸는 것
+
+- **대표 사진**: `img/pastor.jpg`(세로 4:5 권장)로 넣고, `about/index.html`의 `[대표]` 섹션 주석에 있는 `<img>` 줄을 살리면 돼요.
+- **팀 사진**: 원본 파일을 받으면 소개 페이지 말씀 블록 아래에 추가할 예정이에요.
+- **신청서**: 버튼은 구글 문서 ID로 연결돼 있어요. 다운로드는 `docs.google.com/document/d/<ID>/export?format=docx` 주소를 써요.
+  - 사역신청서 `11OftpKyyFt8Aatco3PtRsjDUjAOLYFiz`
+  - 팀원 지원서 `1Lc5UBh3zpCKXuC97tqj5c9c53wsQKXHr`
+  - 두 문서의 공유 설정은 **"링크가 있는 모든 사용자"**로 유지해 주세요. 제한으로 바꾸면 카카오톡이나 인스타그램 안에서 열 때 로그인 화면에 막혀요.
+- **영문 제목 서체(Archivo)**: 실제로 쓰는 글자만 받아오도록 `text=` 값으로 잘라 두었어요(`ABCDFHILORUbotu‘’`). 영문 제목에 새 글자를 쓰면 이 값에도 추가해 주세요.
+
+## 로고 파일 (`img/brand/`)
+
+인스타그램 프로필 로고를 원본에 맞춰 벡터로 다시 그린 파일이에요.
+O·C는 원, F·H는 사각형과 슬릿으로 측정해 만들었고, O 안의 "BUILD A CHURCH"는 Jost(OFL) 글꼴을 윤곽선으로 바꾼 거예요.
+
+| 파일 | 용도 |
+|---|---|
+| `ofch.svg` | 흰 로고, 어두운 배경용 |
+| `ofch-black.svg` | 검정 로고, 밝은 배경용 |
+| `ofch-solid.svg` | O 속 글자 없는 버전, 아주 작은 크기용 |
+| `ofch-badge.svg` | 검정 원형 프로필 |
+| `ofch-1080.png` | 인스타그램 프로필 업로드용 1080px |
+| `favicon.svg`, `/favicon.ico`, `/img/apple-touch-icon.png` | 브라우저 아이콘 |
+
+공유 미리보기 이미지는 `img/og.jpg`(1200×630)예요.

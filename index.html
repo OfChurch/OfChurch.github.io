@@ -1,193 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ko">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Language" content="en">
-    <meta name="color-scheme" content="light dark" >
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오브처치 _of Church</title>
+  <meta name="description" content="오브처치는 사도행전 20:28을 바탕으로 세워진 사역팀으로, 섬김이 필요한 교회를 함께 세워가는 찬양 사역팀입니다.">
+  <meta name="theme-color" content="#1F1F1F">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ofchurch.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="오브처치 _of Church">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://ofchurch.github.io/">
+  <meta property="og:title" content="오브처치 _of Church">
+  <meta property="og:description" content="섬김이 필요한 교회를 함께 세워가는 찬양 사역팀">
+  <meta property="og:image" content="https://ofchurch.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OFCH 로고, 섬김이 필요한 교회를 함께 세워가는 찬양 사역팀">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <meta http-equiv="Content-Security-Policy"
-        content="upgrade-insecure-requests; block-all-mixed-content; default-src 'self'; child-src 'self'; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/; form-action 'self'; frame-src 'self'; img-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/ https://cdn.jsdelivr.net/; script-src 'self' 'unsafe-inline' https://www.google-analytics.com; prefetch-src 'self';">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 
-    <meta name="author" content="_of Church">
-    <meta name="description" content="_of Church&#39;s personal website">
-    <meta name="keywords" content="blog,developer,personal">
-
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="_of Church&#39;s page" />
-    <meta name="twitter:description" content="_of Church&#39;s personal website" />
-
-    <meta property="og:title" content="_of Church&#39;s page" />
-    <meta property="og:description" content="_of Church&#39;s personal website" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://OfChurch.github.io/" />
-
-    <title>_of Church&#39;s PAGE</title>
-
-    <link rel="canonical" href="https://OfChurch.github.io/">
-
-    <link rel="preload" href="/fonts/forkawesome-webfont.woff2?v=1.1.7" as="font" type="font/woff2"
-        integrity="sha256-hEIt6X6xzye8ubyk8/uxjz68cRZHsJxoKS9fQ8idUGQ=" crossorigin>
-
-    <link rel="stylesheet" href="/css/coder.min.ec198d25949ddd79a670b1ead43ca88e0bc2c1343266d0df0a9eeb7f3f207777.css"
-        integrity="sha256-7BmNJZSd3XmmcLHq1DyojgvCwTQyZtDfCp7rfz8gd3c=" crossorigin="anonymous" media="screen" />
-
-    <link rel="stylesheet"
-        href="/css/coder-dark.min.89c82b6022b96f77aeb521b240daec4f87ea029d84d1c78b8acd0735b91b3c92.css"
-        integrity="sha256-icgrYCK5b3eutSGyQNrsT4fqAp2E0ceLis0HNbkbPJI=" crossorigin="anonymous" media="screen" />
-
-    <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
-
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-    <link rel="alternate" type="application/rss+xml" href="/index.xml" title="_of Church's page" />
-
-    <script defer src="https://twemoji.maxcdn.com/v/13.0.1/twemoji.min.js"
-        integrity="sha384-5f4X0lBluNY/Ib4VhGx0Pf6iDCF99VGXJIyYy7dDLY5QlEd7Ap0hICSSZA1XYbc4"
-        crossorigin="anonymous"></script>
-
-    <meta name="generator" content="Hugo 0.68.3" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding&display=swap" rel="stylesheet">
-    
-    <script src="https://kit.fontawesome.com/0fbf860c3d.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@96,300..500&amp;text=ABCDFHILORUbotu%E2%80%98%E2%80%99%20&amp;display=swap">
+  <link rel="stylesheet" href="/css/site.css?v=20261127b">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/site.js?v=20261127b" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "오브처치",
+    "alternateName": ["_of Church", "OF CHURCH"],
+    "url": "https://ofchurch.github.io/",
+    "logo": "https://ofchurch.github.io/img/brand/ofch-1080.png",
+    "email": "ofcissac@gmail.com",
+    "sameAs": ["https://www.instagram.com/_of.church/", "https://www.youtube.com/@_of.church"]
+  }
+  </script>
 </head>
 
-<body class="colorscheme-auto" onload=" twemoji.parse(document.body); ">
-    <div class="float-container">
-        <a id="dark-mode-toggle" class="colorscheme-toggle">
-            <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
-        </a>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <header class="site-head is-home" data-head>
+    <div class="wrap head-inner">
+      <a class="brand" href="/" aria-label="오브처치 홈">
+        <svg viewBox="0 0 336.2 90.53" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M0 45.26a45.26 45.26 0 1 0 90.53 0a45.26 45.26 0 1 0 -90.53 0ZM96.11 2.84L166.39 2.84L166.39 31.67L148.92 31.67L148.92 35.08L166.39 35.08L166.39 62.59L147.35 62.59L147.35 87.8L96.11 87.8ZM247.54 13.79A44.71 44.71 0 1 0 247.51 76.88L215.78 45.19ZM251.22 2.84L291.93 2.84L291.93 34L295.39 34L295.39 2.84L336.2 2.84L336.2 87.8L295.39 87.8L295.39 56.52L291.93 56.52L291.93 87.8L251.22 87.8Z"/></svg>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/about/">소개</a>
+        <a href="/apply/">사역 신청</a>
+      </nav>
     </div>
-    <main class="wrapper">
-        <nav class="navigation">
-            <section class="container">
-                <a class="navigation-title" href="/">
-                    _of Church&#39;s PAGE
-                </a>
-            </section>
-        </nav>
-        <div class="content">
-            <section class="container centered">
-                <div class="about">
-                    <div class="avatar"><img src="./img/of_church_bg.png" alt="of_church_bg"></div>
-                    <h1 style="font-size: 2.2em;">_of Church</h1>
-                    <h4
-                        style="font-size: 1.1em; font-weight: 400; font-family: Nanum Gothic Coding, monospace; font-style: normal;">
-                        함께 교회를 세우는 사역 공동체</h4>
+  </header>
 
-                    <ul style="margin-top: 60px;">
-                        <li>
-                            <a href="https://linktr.ee/_of.church" aria-label="링크트리">
-                                <i class="fa fa-link" aria-hidden="true" style="margin: 12px;"></i>
-                            </a>
-                        </li>
+  <main id="main" class="wrap home">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="mega" id="hero-title">
+        <span class="sr-only">오브처치 _of Church, BUILD A CHURCH</span>
+        <svg viewBox="0 0 336.2 90.53" fill="currentColor" aria-hidden="true" focusable="false">
+          <path fill-rule="evenodd" d="M0 45.26a45.26 45.26 0 1 0 90.53 0a45.26 45.26 0 1 0 -90.53 0ZM23.83 28.85L24.39 29.08L24.71 29.26L24.92 29.43L25.1 29.61L25.26 29.82L25.4 30.04L25.51 30.29L25.58 30.57L25.62 30.86L25.62 31.21L25.58 31.61L25.53 31.85L25.4 32.18L25.29 32.38L25.08 32.65L24.74 32.95L24.32 33.19L23.83 33.36L23.29 33.48L22.54 33.54L19.3 33.54L19.3 24.84L22.34 24.85L22.88 24.89L23.38 24.98L23.83 25.13L24.22 25.33L24.48 25.52L24.69 25.74L24.82 25.9L24.92 26.07L25.04 26.36L25.11 26.69L25.13 26.92L25.13 27.15L25.09 27.46L24.96 27.84L24.87 28.01L24.69 28.25L24.55 28.4L24.31 28.59ZM21.08 29.62L21.08 32.13L22.29 32.13L22.71 32.08L22.97 32.02L23.2 31.92L23.4 31.79L23.56 31.63L23.68 31.43L23.76 31.19L23.8 30.92L23.79 30.69L23.75 30.46L23.68 30.29L23.57 30.12L23.42 29.96L23.27 29.86L23.07 29.76L22.65 29.65L22.28 29.62ZM21.08 28.32L22.1 28.32L22.34 28.3L22.71 28.2L22.96 28.05L23.09 27.92L23.19 27.76L23.29 27.44L23.3 27.2L23.26 26.98L23.22 26.84L23.11 26.67L23.01 26.57L22.84 26.44L22.48 26.31L22.13 26.26L21.08 26.26ZM26.98 24.84L28.76 24.84L28.76 30.57L28.8 31.04L28.89 31.35L28.98 31.53L29.15 31.77L29.29 31.91L29.45 32.03L29.73 32.15L30.06 32.21L30.31 32.23L30.56 32.21L30.89 32.15L31.08 32.07L31.33 31.91L31.47 31.77L31.64 31.53L31.73 31.35L31.82 31.04L31.86 30.57L31.86 24.84L33.64 24.84L33.64 30.69L33.6 31.3L33.53 31.63L33.43 31.94L33.3 32.23L33.15 32.5L32.97 32.74L32.77 32.96L32.54 33.15L32.29 33.32L32.02 33.47L31.73 33.59L31.42 33.69L30.99 33.78L30.54 33.83L30.19 33.83L29.51 33.76L29.08 33.66L28.78 33.55L28.5 33.42L28.24 33.27L28 33.09L27.78 32.89L27.59 32.66L27.42 32.41L27.23 32.04L27.12 31.74L27.02 31.3L26.99 30.94ZM35.36 24.84L37.16 24.84L37.16 33.54L35.36 33.54ZM38.94 24.84L40.71 24.84L40.71 31.99L44.18 31.99L44.18 33.54L38.94 33.54ZM46.24 24.84L48.5 24.86L48.93 24.9L49.34 24.98L49.92 25.15L50.28 25.29L50.62 25.47L50.93 25.67L51.23 25.9L51.49 26.15L51.73 26.43L51.95 26.73L52.14 27.05L52.3 27.4L52.42 27.76L52.56 28.35L52.6 28.76L52.61 29.41L52.58 29.84L52.52 30.24L52.42 30.63L52.3 30.99L52.14 31.34L51.95 31.66L51.73 31.96L51.49 32.24L51.08 32.61L50.78 32.82L50.45 33.01L50.1 33.17L49.73 33.31L49.34 33.41L48.72 33.51L48.06 33.54L45.1 33.54L45.1 24.84ZM46.91 31.93L48.37 31.91L48.82 31.84L49.24 31.72L49.63 31.53L49.97 31.28L50.26 30.97L50.5 30.6L50.61 30.34L50.7 30.06L50.78 29.54L50.78 28.85L50.7 28.32L50.54 27.87L50.26 27.42L50.1 27.22L49.91 27.05L49.48 26.78L48.99 26.59L48.46 26.49L48.09 26.46L46.91 26.46ZM22.21 46.57L21.3 48.54L19.3 48.54L23.71 39.34L28.12 48.54L26.11 48.54L25.19 46.57ZM24.79 45.16L23.71 42.67L22.62 45.16ZM21.22 59.19L21.25 59.61L21.36 60.12L21.5 60.47L21.75 60.9L21.98 61.17L22.34 61.48L22.75 61.73L23.19 61.9L23.65 61.99L24.02 62.02L24.61 61.98L25.04 61.88L25.51 61.7L25.94 61.46L26.31 61.18L26.68 60.82L26.68 62.82L26.22 63.14L25.62 63.44L25.06 63.61L24.53 63.69L23.77 63.72L23.13 63.66L22.52 63.54L21.81 63.28L21.29 63L20.82 62.66L20.31 62.15L19.97 61.68L19.7 61.16L19.49 60.6L19.36 60L19.3 59.36L19.32 58.7L19.41 58.08L19.58 57.5L19.83 56.96L20.14 56.47L20.51 56.03L20.94 55.64L21.42 55.31L22.09 54.99L22.67 54.81L23.29 54.71L24.09 54.67L24.67 54.71L25.3 54.83L25.83 55.04L26.41 55.37L26.68 55.57L26.68 57.57L26.31 57.21L25.94 56.93L25.51 56.69L25.04 56.51L24.61 56.41L24.02 56.37L23.54 56.41L23.19 56.49L22.75 56.66L22.34 56.9L22.07 57.13L21.75 57.49L21.5 57.91L21.36 58.26L21.25 58.77ZM30.12 54.84L30.12 58.11L34.19 58.11L34.19 54.84L35.96 54.84L35.96 63.54L34.19 63.54L34.19 59.72L30.12 59.72L30.12 63.54L28.35 63.54L28.35 54.84ZM37.68 54.84L39.46 54.84L39.46 60.57L39.5 61.04L39.59 61.35L39.68 61.53L39.85 61.77L39.99 61.91L40.15 62.03L40.43 62.15L40.76 62.21L41.01 62.23L41.26 62.21L41.59 62.15L41.78 62.07L42.03 61.91L42.17 61.77L42.34 61.53L42.43 61.35L42.52 61.04L42.56 60.57L42.56 54.84L44.34 54.84L44.34 60.69L44.3 61.3L44.23 61.63L44.13 61.94L44 62.23L43.85 62.5L43.67 62.74L43.46 62.96L43.23 63.15L42.98 63.32L42.72 63.47L42.43 63.59L42.12 63.69L41.69 63.78L41.24 63.83L40.89 63.83L40.21 63.76L39.78 63.66L39.48 63.55L39.2 63.42L38.94 63.27L38.7 63.09L38.48 62.89L38.28 62.66L38.11 62.41L37.93 62.04L37.82 61.74L37.72 61.3L37.69 60.94ZM52.74 63.54L50.64 63.54L48.61 60.39L47.83 60.39L47.83 63.54L46.05 63.54L46.05 54.84L49.15 54.85L49.63 54.88L49.93 54.93L50.48 55.09L50.96 55.32L51.36 55.61L51.7 55.96L51.9 56.27L52 56.49L52.09 56.72L52.18 57.08L52.22 57.48L52.21 57.88L52.15 58.27L52.09 58.51L51.95 58.85L51.83 59.06L51.7 59.27L51.45 59.54L51.27 59.7L50.96 59.92L50.73 60.04L50.39 60.18ZM48.86 58.97L49.3 58.93L49.62 58.84L49.89 58.7L50.14 58.46L50.31 58.16L50.38 57.86L50.38 57.47L50.31 57.17L50.21 56.96L50.02 56.74L49.79 56.57L49.5 56.45L49.02 56.37L47.83 56.36L47.83 58.97ZM55.09 59.19L55.11 59.61L55.22 60.12L55.36 60.47L55.62 60.9L55.85 61.17L56.2 61.48L56.61 61.73L57.05 61.9L57.52 61.99L57.89 62.02L58.47 61.98L58.91 61.88L59.38 61.7L59.8 61.46L60.18 61.18L60.55 60.82L60.55 62.82L60.08 63.14L59.49 63.44L58.93 63.61L58.4 63.69L57.63 63.72L57 63.66L56.39 63.54L55.68 63.28L55.16 63L54.69 62.66L54.18 62.15L53.84 61.68L53.56 61.16L53.36 60.6L53.22 60L53.17 59.36L53.18 58.7L53.28 58.08L53.45 57.5L53.69 56.96L54 56.47L54.37 56.03L54.8 55.64L55.28 55.31L55.95 54.99L56.54 54.81L57.15 54.71L57.96 54.67L58.54 54.71L59.17 54.83L59.69 55.04L60.27 55.37L60.55 55.57L60.55 57.57L60.18 57.21L59.8 56.93L59.38 56.69L58.91 56.51L58.47 56.41L57.89 56.37L57.4 56.41L57.05 56.49L56.61 56.66L56.2 56.9L55.93 57.13L55.62 57.49L55.36 57.91L55.22 58.26L55.11 58.77ZM63.99 54.84L63.99 58.11L68.05 58.11L68.05 54.84L69.83 54.84L69.83 63.54L68.05 63.54L68.05 59.72L63.99 59.72L63.99 63.54L62.21 63.54L62.21 54.84Z"/>
+          <path d="M96.11 2.84L166.39 2.84L166.39 31.67L148.92 31.67L148.92 35.08L166.39 35.08L166.39 62.59L147.35 62.59L147.35 87.8L96.11 87.8Z"/>
+          <path d="M247.54 13.79A44.71 44.71 0 1 0 247.51 76.88L215.78 45.19Z"/>
+          <path d="M251.22 2.84L291.93 2.84L291.93 34L295.39 34L295.39 2.84L336.2 2.84L336.2 87.8L295.39 87.8L295.39 56.52L291.93 56.52L291.93 87.8L251.22 87.8Z"/>
+        </svg>
+      </h1>
+      <p class="home-title">섬김이 필요한 교회를<br> 함께 세워가는 <span class="nowrap">찬양 사역팀</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="/apply/">찬양 사역 신청 <svg class="chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        <a class="btn" href="/about/">오브처치 소개</a>
+      </div>
+    </section>
 
-                        <li>
-                            <a href="https://www.youtube.com/@_ofchurch4236" aria-label="유튜브">
-                                <i class="fa fa-youtube" aria-hidden="true" style="margin: 12px;"></i>
-                            </a>
-                        </li>
+    <figure class="verse verse-lg home-verse">
+      <blockquote>
+        <p>
+          <span class="verse-line">여러분은 자기를 위하여 또는 온 양 떼를 위하여 삼가라</span>
+          <span class="verse-line">성령이 그들 가운데 여러분을 감독자로 삼고</span>
+          <span class="verse-line">하나님이 자기 피로 사신 교회를 보살피게 하셨느니라</span>
+        </p>
+      </blockquote>
+      <figcaption>[사도행전 20:28]</figcaption>
+    </figure>
 
-                        <li>
-                            <a href="mailto:ofcissac@gmail.com" aria-label="메일" onclick="emailHandler(event)">
-                                <i class="fa fa-envelope" aria-hidden="true" style="margin: 12px;"></i>
-                            </a>
-                        </li>
+    <nav class="links" aria-label="바로가기">
+      <a class="cell" href="/about/#join">
+        <span class="cell-title">팀원 지원서</span>
+        <span class="cell-sub">지원서 받기</span>
+        <svg class="cell-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a class="cell" href="https://www.youtube.com/@_of.church">
+        <span class="cell-title">유튜브</span>
+        <span class="cell-sub">@_of.church</span>
+        <svg class="cell-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+      <a class="cell" href="https://www.instagram.com/_of.church/">
+        <span class="cell-title">인스타그램</span>
+        <span class="cell-sub">@_of.church</span>
+        <svg class="cell-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+      <div class="cell">
+        <a href="mailto:ofcissac@gmail.com">
+          <span class="cell-title">문의</span>
+          <span class="cell-sub">ofcissac@gmail.com</span>
+        </a>
+        <button class="chip" type="button" data-copy="ofcissac@gmail.com" aria-label="이메일 주소 복사">복사</button>
+      </div>
+    </nav>
+  </main>
 
-                        <li>
-                            <a href="https://instagram.com/_of.church?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                                aria-label="인스타그램">
-                                <i class="fa fa-instagram" aria-hidden="true" style="margin: 12px;"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-        </div>
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <ul class="foot-links">
+        <li><button type="button" data-share>링크 공유</button></li>
+      </ul>
+      <p>© _of Church</p>
+    </div>
+  </footer>
 
-        <footer class="footer">
-            <section class="container" style="font-size: 10px; color: gray;">
-                Edit by
-                <a href="https://github.com/CreatyJohn/">©John-Kwon</a>
-                ·
-                Powered by <a href="https://gohugo.io/">Hugo</a> & <a
-                    href="https://github.com/luizdepra/hugo-coder/">Coder</a>
-            </section>
-        </footer>
-    </main>
-
-    <script src="/js/dark-mode.min.0213e1773e6d1c5a644f847c67a6f8abac49a3776e2976f6008038af8c5b76a1.js"
-        integrity="sha256-AhPhdz5tHFpkT4R8Z6b4q6xJo3duKXb2AIA4r4xbdqE="></script>
-
-    <script>
-        (function (f, a, t, h, o, m) {
-            a[h] = a[h] || function () {
-                (a[h].q = a[h].q || []).push(arguments)
-            };
-            o = f.createElement('script'),
-                m = f.getElementsByTagName('script')[0];
-            o.async = 1; o.src = t; o.id = 'fathom-script';
-            m.parentNode.insertBefore(o, m)
-        })(document, window, '//analytics.example.com/tracker.js', 'fathom');
-        fathom('set', 'siteId', 'ABCDE');
-        fathom('trackPageview');
-
-        function emailHandler(event) {
-            var userAgent = navigator.userAgent;
-            if (userAgent.indexOf('Mac') !== -1) {
-                window.location.href = "mailto:ofcissac@gmail.com";
-            } else if (userAgent.indexOf('Win') !== -1) {
-                copyToClipboard("ofcissac@gmail.com");
-                alert("문의 이메일이 복사되었습니다")
-            }
-            event.preventDefault();
-        }
-
-        function copyToClipboard(text) {
-            var textField = document.createElement('textarea');
-            textField.innerText = text;
-            document.body.appendChild(textField);
-            textField.select();
-            document.execCommand('copy');
-            textField.remove();
-        }
-    </script>
-
-    <script async defer data-domain="example.com" src="https://analytics.example.com/js/plausible.js"></script>
-
-    <script data-goatcounter="https://code.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
-        data-cf-beacon='{"token": "token"}'></script>
-
-    <script type="application/javascript">
-        var _paq = window._paq = window._paq || [];
-
-        _paq.push(['trackPageView']);
-        _paq.push(['enableLinkTracking']);
-        (function () {
-            var u = "https://analytics.example.com/";
-            _paq.push(['setTrackerUrl', u + 'matomo.php']);
-            _paq.push(['setSiteId', 'ABCDE']);
-            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
-            g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
-        })();
-    </script>
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=gid"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'gid');
-    </script>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
 </body>
-
 </html>
