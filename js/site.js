@@ -208,6 +208,7 @@
       "wheel",
       function (e) {
         if (e.ctrlKey) return; // pinch-zoom
+        if (root.classList.contains("pop-open")) return; // the pop-up is in front
         var now = Date.now();
         if (now - lastWheel > 160) wheelUsed = false;
         lastWheel = now;
@@ -226,50 +227,9 @@
       { passive: false }
     );
 
-    // Touch: a short swipe moves one section, like pressing the button.
-    var touch = null;
-    window.addEventListener(
-      "touchstart",
-      function (e) {
-        touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, mode: null, to: null } : null;
-      },
-      { passive: true }
-    );
-    window.addEventListener(
-      "touchmove",
-      function (e) {
-        if (!touch || e.touches.length !== 1) return;
-        if (Date.now() < lockUntil) {
-          if (e.cancelable) e.preventDefault();
-          return;
-        }
-        var dx = touch.x - e.touches[0].clientX;
-        var dy = touch.y - e.touches[0].clientY;
-        touch.dy = dy;
-        if (touch.mode === null) {
-          if (dx === 0 && dy === 0) return;
-          if (Math.abs(dx) > Math.abs(dy)) {
-            touch.mode = "native";
-            return;
-          }
-          touch.to = target(dy > 0 ? 1 : -1);
-          touch.mode = touch.to === null ? "native" : "page";
-        }
-        if (touch.mode === "page" && e.cancelable) e.preventDefault();
-      },
-      { passive: false }
-    );
-    window.addEventListener(
-      "touchend",
-      function () {
-        if (touch && touch.mode === "page" && Math.abs(touch.dy) >= 36) go(touch.to);
-        touch = null;
-      },
-      { passive: true }
-    );
-    window.addEventListener("touchcancel", function () {
-      touch = null;
-    });
+    // Touch screens are left alone: a finger scrolls the page freely, so a section
+    // taller than the screen can always be read to its end. The button above still
+    // steps one section at a time.
 
     syncNext();
     window.addEventListener("scroll", syncNext, { passive: true });
