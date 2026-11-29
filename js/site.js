@@ -136,28 +136,139 @@
     document.body.appendChild(next);
     document.body.classList.add("has-next");
 
+    var root = document.documentElement;
     var atBottom = function () {
-      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      return window.innerHeight + window.scrollY >= root.scrollHeight - 4;
     };
     var syncNext = function () {
       next.classList.toggle("is-hidden", atBottom());
     };
 
+    // Scroll positions a page can rest on: each section's top on the header
+    // line (scroll-padding-top), then the very bottom so the footer is reachable.
+    var pad = function () {
+      var v = parseFloat(getComputedStyle(root).scrollPaddingTop);
+      return isNaN(v) ? (head ? head.offsetHeight - 2 : 0) : v;
+    };
+    var stops = function () {
+      var p = pad();
+      var max = root.scrollHeight - window.innerHeight;
+      var list = [];
+      sections.forEach(function (s) {
+        var y = Math.max(0, Math.min(Math.round(s.getBoundingClientRect().top + window.scrollY - p), max));
+        if (!list.length || y > list[list.length - 1] + 2) list.push(y);
+      });
+      if (max > list[list.length - 1] + 2) list.push(max);
+      return list;
+    };
+    var currentIndex = function (s) {
+      var k = 0;
+      for (var i = 0; i < s.length; i++) if (s[i] <= window.scrollY + 2) k = i;
+      return k;
+    };
+
+    var lockUntil = 0;
+    var go = function (y) {
+      lockUntil = Date.now() + (reduceMotion ? 150 : 750);
+      window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+
+    // Where a one-section move in direction dir (1 = down, -1 = up) lands.
+    // null means "let the browser scroll": inside a section taller than the
+    // screen (small phones), above the first section, or past the last stop.
+    var target = function (dir) {
+      var s = stops();
+      var k = currentIndex(s);
+      var y = window.scrollY;
+      var view = window.innerHeight - pad();
+      if (dir > 0) {
+        if (k >= s.length - 1) return null;
+        if (y < s[k + 1] - view - 2) return null; // still reading a tall section
+        return s[k + 1];
+      }
+      if (y > s[k] + 2) {
+        var tall = s[k + 1] !== undefined && s[k + 1] - s[k] > view + 2;
+        return tall ? null : s[k];
+      }
+      if (k === 0) return null;
+      return Math.max(s[k - 1], s[k] - view); // a tall section above opens at its end
+    };
+
     next.addEventListener("click", function () {
-      var line = (head ? head.getBoundingClientRect().bottom : 0) + 8;
-      var target = null;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].getBoundingClientRect().top > line) {
-          target = sections[i];
-          break;
+      var s = stops();
+      var k = currentIndex(s);
+      if (k < s.length - 1) go(s[k + 1]);
+    });
+
+    // Mouse wheel / trackpad: one gesture moves exactly one section. A stream of
+    // events (wheel spin, trackpad inertia) counts as one gesture until it pauses.
+    var lastWheel = 0;
+    var wheelUsed = false;
+    window.addEventListener(
+      "wheel",
+      function (e) {
+        if (e.ctrlKey) return; // pinch-zoom
+        var now = Date.now();
+        if (now - lastWheel > 160) wheelUsed = false;
+        lastWheel = now;
+        var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+        if (Math.abs(dy) < 1 || Math.abs(e.deltaX) > Math.abs(dy)) return;
+        if (now < lockUntil || wheelUsed) {
+          e.preventDefault();
+          return;
         }
-      }
-      var behavior = reduceMotion ? "auto" : "smooth";
-      if (target) {
-        target.scrollIntoView({ behavior: behavior, block: "start" });
-      } else {
-        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: behavior });
-      }
+        var t = target(dy > 0 ? 1 : -1);
+        if (t === null) return;
+        e.preventDefault();
+        wheelUsed = true;
+        go(t);
+      },
+      { passive: false }
+    );
+
+    // Touch: a short swipe moves one section, like pressing the button.
+    var touch = null;
+    window.addEventListener(
+      "touchstart",
+      function (e) {
+        touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, mode: null, to: null } : null;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!touch || e.touches.length !== 1) return;
+        if (Date.now() < lockUntil) {
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        var dx = touch.x - e.touches[0].clientX;
+        var dy = touch.y - e.touches[0].clientY;
+        touch.dy = dy;
+        if (touch.mode === null) {
+          if (dx === 0 && dy === 0) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            touch.mode = "native";
+            return;
+          }
+          touch.to = target(dy > 0 ? 1 : -1);
+          touch.mode = touch.to === null ? "native" : "page";
+        }
+        if (touch.mode === "page" && e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+    window.addEventListener(
+      "touchend",
+      function () {
+        if (touch && touch.mode === "page" && Math.abs(touch.dy) >= 36) go(touch.to);
+        touch = null;
+      },
+      { passive: true }
+    );
+    window.addEventListener("touchcancel", function () {
+      touch = null;
     });
 
     syncNext();
