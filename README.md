@@ -23,9 +23,12 @@ CSS나 JS를 고치면 각 HTML의 `?v=20261129h` 값을 바꿔 주세요. 그�
 
 - **대표 사진**: `img/photos/pastor-800.jpg`, `pastor-1200.jpg`(흑백, 4:5)로 들어가 있어요. 바꿀 때는 같은 이름과 비율로 덮어쓰면 돼요.
 - **현장 사진**: `img/photos/`에 흑백으로 들어 있어요(이름-land-1600/2400: PC용 16:9, 이름-port-720/1080: 폰용 9:16). 바꿀 때는 같은 이름과 크기로 덮어쓰면 돼요. 사진 화면은 각 페이지의 `photo-screen` 섹션이에요.
-- **신청서**: 버튼은 구글 문서 ID로 연결돼 있어요. 다운로드는 `docs.google.com/document/d/<ID>/export?format=docx` 주소를 써요.
-  - 사역신청서 `11OftpKyyFt8Aatco3PtRsjDUjAOLYFiz`
-  - 팀원 지원서 `1Lc5UBh3zpCKXuC97tqj5c9c53wsQKXHr`
+- **신청서**: 구글 드라이브에 올린 원본 .docx로 연결돼 있어요.
+  - 다운로드 버튼: `drive.google.com/uc?export=download&id=<ID>` (드라이브의 원본 파일을 그 이름 그대로 받음)
+  - 구글 문서로 보기: `docs.google.com/document/d/<ID>/edit?usp=sharing`
+  - 사역신청서 `1lxzZpa4qqPn2FT4kalMSdUuEhFbglf8D` (`_of.church(오브처치)사역신청서_00교회.docx`)
+  - 팀원 신청서 `1NvpsRl_UygKZEUzV0hh_688gD_7J-Fc_` (`_of.church_팀원_신청서.docx`)
+  - 신청서를 새 파일로 바꾸면 이 ID를 `apply/index.html`, `join/index.html`에서 바꿔 주세요.
   - 두 문서의 공유 설정은 **"링크가 있는 모든 사용자"**로 유지해 주세요. 제한으로 바꾸면 카카오톡이나 인스타그램 안에서 열 때 로그인 화면에 막혀요.
 - **영문 제목 서체(Archivo)**: 실제로 쓰는 글자만 받아오도록 `text=` 값으로 잘라 두었어요(`ABCDFHILORUbotu‘’`). 영문 제목에 새 글자를 쓰면 이 값에도 추가해 주세요.
 
