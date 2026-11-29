@@ -34,6 +34,7 @@
 }
 
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -44,6 +45,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -276,9 +278,56 @@ ul {
   margin-top: 8px;
 }
 
+/* Photo screens: one full-bleed black-and-white photo, no text on it ---------- */
+.photo-screen {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  padding: 0;
+  border-top: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.photo-screen picture,
+.photo-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-screen img {
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+/* edges melt into the page; grain matches the Instagram photos */
+.photo-screen::before,
+.photo-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.photo-screen::before {
+  background: linear-gradient(to bottom, var(--bg) 0%, rgba(27, 27, 27, 0) 14%, rgba(27, 27, 27, 0) 82%, var(--bg) 100%);
+}
+
+.photo-screen::after {
+  background: url("/img/grain-dark.png") repeat;
+  background-size: 64px 64px;
+  opacity: 0.45;
+}
+
 /* leave a lane at the bottom of every screen for the fixed "next" button */
 .has-next .screen {
   padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.has-next .photo-screen {
+  padding-bottom: 0;
 }
 
 .next-btn {
@@ -1018,7 +1067,8 @@ ul {
    tile is drawn at 64 CSS px (1:1 on 2x screens) and smaller on 3x phones. */
 @media (min-resolution: 3dppx) {
   body,
-  .site-head {
+  .site-head,
+  .photo-screen::after {
     background-size: 46px 46px;
   }
 }
