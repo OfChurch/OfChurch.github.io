@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@96,300..500&amp;text=ABCDFHILORUbotu%E2%80%98%E2%80%99%20&amp;display=swap">
-  <link rel="stylesheet" href="/css/site.css?v=20261129c">
+  <link rel="stylesheet" href="/css/site.css?v=20261129d">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="/js/site.js?v=20261129c" defer></script>
+  <script src="/js/site.js?v=20261129d" defer></script>
 </head>
 
 <body>
@@ -80,8 +80,11 @@
 
     <section class="screen screen-split" aria-labelledby="leader-title">
       <h2 class="bracket section-label" id="leader-title">[대표]</h2>
-      <div class="screen-end">
-        <!-- 대표 사진을 받으면 여기에: <img class="leader-photo" src="/img/pastor.jpg" alt="박성은 목사" width="800" height="1000"> -->
+      <div class="screen-end leader-body">
+        <figure class="leader-figure">
+          <img class="leader-photo" src="/img/photos/pastor-800.jpg" srcset="/img/photos/pastor-800.jpg 800w, /img/photos/pastor-1200.jpg 1200w" sizes="(min-width: 1100px) 360px, 100vw" width="1200" height="1500" alt="설교하는 박성은 목사" loading="lazy" decoding="async">
+        </figure>
+        <div class="leader-text">
         <p class="leader-name">박성은 목사</p>
         <ul class="leader-cv">
           <li>_of church (오브처치) 대표</li>
@@ -90,6 +93,7 @@
           <li>총신대학교 일반대학원 (Th.M)</li>
           <li>총신대학교 일반대학원 (Ph.D. Cand)</li>
         </ul>
+        </div>
       </div>
     </section>
 
