@@ -414,13 +414,19 @@ ul {
   padding-bottom: calc(52px + env(safe-area-inset-bottom));
 }
 
+/* 사역 신청 photo from the balcony: wider portrait screens keep the lyric screen in view */
+.photo-above {
+  --focus: 50% 32%;
+}
+
 /* 팀원 지원 band photo: on phones keep the singers at the left edge in frame */
 .photo-band {
   --focus: 10% 50%;
 }
 
 @media (orientation: landscape) {
-  .photo-band {
+  .photo-band,
+  .photo-above {
     --focus: 50% 50%;
   }
 
