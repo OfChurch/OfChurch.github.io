@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@96,300..500&amp;text=ABCDFHILORUbotu%E2%80%98%E2%80%99%20&amp;display=swap">
-  <link rel="stylesheet" href="/css/site.css?v=20261129i">
+  <link rel="stylesheet" href="/css/site.css?v=20261129j">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="/js/site.js?v=20261129i" defer></script>
+  <script src="/js/site.js?v=20261129j" defer></script>
 </head>
 
 <body>
@@ -79,11 +79,14 @@
     </section>
 
     <section class="screen screen-split leader-screen" aria-labelledby="leader-title">
-      <h2 class="bracket section-label" id="leader-title">[대표]</h2>
       <figure class="leader-figure">
-        <img class="leader-photo" src="/img/photos/pastor-800.jpg" srcset="/img/photos/pastor-800.jpg 800w, /img/photos/pastor-1200.jpg 1200w" sizes="(min-width: 1100px) 50vw, 100vw" width="1200" height="1500" alt="설교하는 박성은 목사" loading="lazy" decoding="async">
+        <picture>
+          <source media="(min-width: 1100px), (min-width: 860px) and (orientation: landscape)" srcset="/img/photos/pastor-800.jpg 800w, /img/photos/pastor-1200.jpg 1200w" sizes="50vw">
+          <img class="leader-photo" src="/img/photos/pastor-wide-800.jpg" srcset="/img/photos/pastor-wide-800.jpg 800w, /img/photos/pastor-wide-1600.jpg 1600w" sizes="100vw" width="1600" height="1067" alt="‘THE WORD CHURCH’ 강대상에서 설교하는 박성은 목사" loading="lazy" decoding="async">
+        </picture>
       </figure>
       <div class="leader-text">
+        <h2 class="bracket leader-label" id="leader-title">[대표]</h2>
         <p class="leader-name">박성은 목사</p>
         <ul class="leader-cv">
           <li>_of church (오브처치) 대표</li>

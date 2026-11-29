@@ -330,6 +330,54 @@ ul {
   padding-bottom: 0;
 }
 
+/* 유의 사항: under the list a photo rises out of the page and takes what is left of the screen */
+.notes-screen,
+.has-next .notes-screen {
+  padding-bottom: 0;
+}
+
+.foot-photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: calc(76px + env(safe-area-inset-bottom));   /* at least the lane of the "next" button */
+  margin: -8px calc(50% - 50vw) 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 32%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 15%, #000 32%);
+}
+
+.foot-photo picture,
+.foot-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.foot-photo img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.foot-photo::before,
+.foot-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.foot-photo::before {
+  background: linear-gradient(to bottom, rgba(27, 27, 27, 0) 60%, var(--bg) 100%);
+}
+
+.foot-photo::after {
+  background: url("/img/grain-dark.png") repeat;
+  background-size: 64px 64px;
+  opacity: 0.45;
+}
+
 /* Home: the link cells sit on the dark lower part of the hall photo */
 .photo-links::before {
   background: linear-gradient(to bottom, var(--bg) 0%, rgba(27, 27, 27, 0) 14%, rgba(27, 27, 27, 0) 45%,
@@ -489,6 +537,7 @@ ul {
 }
 
 .display-en {
+  margin-top: clamp(8px, 1.8vh, 20px);
   font-family: var(--latin);
   font-stretch: 96%;
   font-weight: 500;
@@ -776,13 +825,17 @@ ul {
   background: #111;
 }
 
+.leader-figure picture,
 .leader-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.leader-photo {
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 25%;   /* short boxes lose the pulpit before the face */
 }
 
 .leader-figure::after {
@@ -793,6 +846,10 @@ ul {
   background-size: 64px 64px;
   opacity: 0.35;
   pointer-events: none;
+}
+
+.leader-label {
+  margin-bottom: 6px;
 }
 
 .leader-name {
@@ -1201,7 +1258,8 @@ ul {
 @media (min-resolution: 3dppx) {
   body,
   .site-head,
-  .photo-screen::after {
+  .photo-screen::after,
+  .foot-photo::after {
     background-size: 46px 46px;
   }
 }
@@ -1326,42 +1384,16 @@ ul {
     margin-top: 0;
   }
 
-  /* 대표: magazine profile. Text on the left half, the portrait fills the
-     right half from the header line to the bottom and runs to the screen edge. */
-  .leader-screen {
-    --edge: calc(max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2) + var(--gutter));
-    margin-inline: calc(50% - 50vw);
-    padding: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 72px;
-    row-gap: 0;
-  }
-
-  .has-next .leader-screen {
-    padding-bottom: 0;
-  }
-
-  .leader-screen > .section-label {
-    position: static;
-    grid-column: 1;
+  /* 유의 사항: label and list on the first row, the photo fills the rest */
+  .notes-screen > .section-label,
+  .notes-screen > .screen-start {
     grid-row: 1;
-    padding-left: var(--edge);
-    padding-top: clamp(22px, 3.5vh, 56px);
   }
 
-  .leader-screen > .leader-text {
-    grid-column: 1;
+  .notes-screen > .foot-photo {
+    grid-column: 1 / -1;
     grid-row: 2;
-    align-self: end;
-    padding-left: var(--edge);
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-
-  .leader-screen > .leader-figure {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    min-height: 0;
+    margin-top: 12px;
   }
 
   .closing-end {
@@ -1371,6 +1403,48 @@ ul {
 
   .closing-end .verse {
     grid-column: 1 / -1;
+  }
+}
+
+/* 대표 as a magazine profile on desktop and on tablets held sideways: label, name
+   and career on the left half; the portrait fills the right half from the header
+   line to the bottom and runs to the screen edge. */
+@media (min-width: 1100px), (min-width: 860px) and (orientation: landscape) {
+  .leader-screen {
+    --edge: calc(max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2) + var(--gutter));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    column-gap: clamp(36px, 5vw, 72px);
+    row-gap: 0;
+    margin-inline: calc(50% - 50vw);
+    padding: 0;
+  }
+
+  .has-next .leader-screen {
+    padding-bottom: 0;
+  }
+
+  .leader-screen > .leader-text {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding-left: var(--edge);
+    padding-block: 40px;
+  }
+
+  .leader-screen > .leader-figure {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .leader-photo {
+    object-position: 50% 22%;
+  }
+
+  .leader-label {
+    margin-bottom: 10px;
   }
 }
 
